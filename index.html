@@ -966,7 +966,26 @@ function openFilm(key) {
  description.textContent=description.hidden?'':'Двое бессмертных отказываются от вечности ради человеческой жизни. Реальность отнимает у них то, ради чего они решились на этот выбор.';
  video.poster=filmPoster(film);
  video.classList.toggle('watch-portrait',film.portrait);
- video.src='bsd-promo.mp4';
+ const videoAssets={
+  'bsd-promo':'01-BSD-BEYOND-SLOP-DEPARTMENT.mp4',
+  'unborn-light':'09-UNBORNLIGHT.mp4',
+  'great-metamorphosis':'06-THE-GREAT-METAMORPHOSIS.mp4',
+  'clinic-film':'06-Clinic-film.mp4',
+  'clinic-boy':'08-Boy-clinic-.mp4',
+  'clinic-girl':'07-Girl-clinic.mp4',
+  'flame':'A.flame.can.only.be.given.1.mp4',
+  'lullaby':'16-first-v.mp4',
+  'absolute-position':'18-ABSOLUTE-POSITION.mp4',
+  'izkandera-bd':'17-Izkandera-s-BD.mp4',
+  'mush':'Mush.1.mp4',
+  'old-money':'04-Oldmoney.mp4',
+  'paper-2':'03-Paper-2.mp4',
+  'still-here':'14-Still-here.mp4',
+  'last-white-night':'15-THE-LAST-WHITE-NIGHT.mp4',
+  'me-and-the-devil':'05-me-and-the-davil-.mp4',
+  'social-assassin':'social.assassin.1.mp4'
+ };
+ video.src='https://github.com/antonlipatov410-beep/bsd-preview/releases/download/site-videos/'+encodeURIComponent(videoAssets[film.key]||'');
  if(!dialog.open)dialog.showModal();
  video.play().catch(()=>{});
 }
